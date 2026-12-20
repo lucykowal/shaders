@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>GLSL/WebGL Shader Example</title>
+  <meta name="author" content="Tim McNamara">
+  <meta property=”og:url content=”https://github.com/timClicks/glsl-shader-intro” />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script type="text/javascript" src="script/GlslCanvas.js"></script>
+  <style>
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+</head>
+
+<body>
+  <canvas class="glslCanvas"></canvas>
+  <script>
+    // ?frag=shader.frag&tex=a.png,b.png  (textures load as u_tex0, u_tex1, ...)
+    const params = new URLSearchParams(window.location.search);
+    const canvas = document.querySelector('.glslCanvas');
+    canvas.setAttribute("data-fragment-url", params.get("frag") || "template.frag");
+    if (params.get("tex")) canvas.setAttribute("data-textures", params.get("tex"));
+    console.log(canvas.dataFragmentUrl);
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    const sandbox = new GlslCanvas(canvas);
+  </script>
+</body>
+
+</html>
